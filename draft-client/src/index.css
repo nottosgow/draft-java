@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #f8fafc;
+  background-color: #0b0f19;
+
+  /* Color system */
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #f59e0b;
+  --bg-darker: #070a13;
+  --bg-card: #111827;
+  --bg-card-hover: #1f2937;
+  --border: #374151;
+  --text-muted: #9ca3af;
+  --success: #10b981;
+  --danger: #ef4444;
+
+  /* Card qualities */
+  --gold-bg: linear-gradient(135deg, #ffe066 0%, #d4af37 50%, #aa7c11 100%);
+  --silver-bg: linear-gradient(135deg, #f3f4f6 0%, #9ca3af 50%, #4b5563 100%);
+  --bronze-bg: linear-gradient(135deg, #d97706 0%, #b45309 50%, #78350f 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e293b 0%, #0b0f19 70%);
+}
+
+#root {
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

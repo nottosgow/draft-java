@@ -1,0 +1,21 @@
+# IDE & Editors
+.idea/
+.vscode/
+*.swp
+
+# Binaries & Logs
+kubectl
+*.log
+debug.txt
+
+# Frontend build outputs & dependencies
+**/node_modules/
+**/dist/
+
+# Java / Maven build outputs
+**/target/
+.mvn/wrapper/maven-wrapper.jar
+
+# OS
+.DS_Store
+

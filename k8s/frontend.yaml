@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: draft-client
+  labels:
+    app: draft-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: draft-client
+  template:
+    metadata:
+      labels:
+        app: draft-client
+    spec:
+      containers:
+        - name: client
+          image: localhost/draft-client:latest
+          imagePullPolicy: IfNotPresent  # Crucial for using local images loaded in Kind
+          ports:
+            - containerPort: 80
+              name: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: draft-client
+spec:
+  selector:
+    app: draft-client
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

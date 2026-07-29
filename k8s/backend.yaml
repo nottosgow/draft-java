@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: draft-server
+  labels:
+    app: draft-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: draft-server
+  template:
+    metadata:
+      labels:
+        app: draft-server
+    spec:
+      containers:
+        - name: server
+          image: localhost/draft-server:latest
+          imagePullPolicy: IfNotPresent  # Crucial for using local images loaded in Kind
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://draft-db:5432/draftdb
+            - name: SPRING_DATASOURCE_USERNAME
+              value: postgres
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: postgres
+          ports:
+            - containerPort: 8080
+              name: api
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: draft-server
+spec:
+  selector:
+    app: draft-server
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
